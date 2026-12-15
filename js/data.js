@@ -14,7 +14,7 @@ const TRIP = {
       date: '12/30', weekday: '三', tag: '出發', tagClass: 'tag-move',
       title: '桃園 → 米蘭（紅眼班機）',
       items: [
-        { time: '23:00', text: '桃園機場起飛，飛往米蘭', note: '長榮航空（EVA Air）' },
+        { time: '23:10', text: '桃園機場起飛，飛往米蘭', note: 'EVA BR95 Terminal: 2' },
         { text: '行李、轉接頭、滑雪裝備最後確認', note: '義大利電壓 230V，插座 Type C / F / L' }
       ]
     },
@@ -25,12 +25,12 @@ const TRIP = {
         { time: '06:50', text: '預計抵達 MXP T1（馬爾彭薩機場）', note: '行李等待時間未知，抓寬一點' },
         { time: '07:30', text: '現場購票搭 Bus 或 Malpensa Express 進市區', note: '時間充足 → 建議搭 Bus（便宜）；詳見「交通」分頁', link: '#transport' },
         { time: '中午前', text: '飯店寄放行李，先吃午餐', note: '太早 check-in 通常不行，行李先寄放' },
-        { text: 'Burton店', note: '買帽子' },
+        { text: 'Burton店', note: '逛逛逛' },
         { text: '《L.O.V.E.》中指雕塑', note: '義大利證券交易所前廣場 Piazza Affari', place: 'love' },
         { text: 'Starbucks Reserve Roastery Milano', note: '世界最美星巴克之一', place: 'starbucks' },
         { text: '埃馬努埃萊二世拱廊 Galleria Vittorio Emanuele II', note: '記得去「踩牛蛋」轉三圈', place: 'galleria' },
         { text: '米蘭大教堂 Duomo di Milano', note: '聖誕市集開放至 2027/1/6（主顯節）', place: 'duomo' },
-        { time: '跨年', text: '米蘭大教堂廣場跨年', note: '⚠️ 可能有演唱會，務必提早到；散場後大眾運輸可能停駛，回程要有走路回飯店的心理準備', warn: true }
+        { time: '跨年', text: '米蘭大教堂廣場跨年', note: '可能有演唱會，務必提早到；散場後大眾運輸可能停駛，回程要有走路回飯店的心理準備', warn: true }
       ],
       figure: {
         src: 'assets/walk-duomo-love.png',
@@ -40,24 +40,23 @@ const TRIP = {
     },
     {
       date: '1/1', weekday: '五', tag: '米蘭', tagClass: 'tag-city',
-      title: '米蘭市區 或 科莫湖（看天氣決定）',
-      flex: true,
+      title: '斯福爾扎城堡 → 聖盎博羅削 → Navigli 運河區 (全程以搭 M2 綠線為主)',
       items: [
-        { text: '1/1 與 1/2 兩天彈性互換，依天氣狀況決定順序', note: '晴天優先去科莫湖，陰雨天留在市區' },
-        { text: 'A 方案：科莫湖 Lago di Como 一日遊', note: '米蘭近郊最夢幻湖區，建議購買一日遊行程', place: 'como' },
-        { text: 'B 方案：米蘭市區路線（城堡 → 公園 → Navigli）', note: '詳見 1/2 的路線規劃' }
+        { text: '斯福爾扎城堡 Castello Sforzesco', note: 'M2 Lanza站', place: 'castello' },
+        { text: '和平之門 Arco della Pace、森皮奧內公園 Parco Sempione', note: '就在城堡旁邊，散步可達', place: 'arco' },
+        { text: 'Oakley Milano Cadorna', note: '就在城堡旁邊，有Oakley店' },
+        { text: '達文西《最後的晚餐》｜聖母教堂 Santa Maria delle Grazie', note: '必須提前線上訂票，現場幾乎買不到。M2 綠線 Cadorna FN 下車',  place: 'cenacolo' },
+        { text: '聖毛里齊奧堂 ', note: '很漂亮的"免費"教堂，滿滿的壁畫，有達文西弟子畫的最後晚餐~'},
+        { text: '聖盎博羅削聖殿 Basilica di Sant\u2019Ambrogio', note: '看當天狀況，可彈性跳過', place: 'ambrogio' },
+        { time: '傍晚', text: 'Navigli 運河區：晚餐 + 夜景', note: 'M2 綠線 Porta Genova 下車；體驗北義 Aperitivo 開胃酒文化!!!', place: 'navigli', link: 'https://wanderlustannie.com.tw/navigli/', linkText: 'Navigli 攻略' }
       ]
     },
     {
       date: '1/2', weekday: '六', tag: '米蘭', tagClass: 'tag-city',
-      title: '斯福爾扎城堡 → 聖盎博羅削 → Navigli 運河區',
+      title: '科莫湖',
+      flex: true,
       items: [
-        { text: '路線很順，全程主要搭 M2 綠線，約來回 3 趟（去 2 + 回 1）', note: '城堡與聖母教堂距離很近' },
-        { text: '斯福爾扎城堡 Castello Sforzesco', place: 'castello' },
-        { text: '和平之門 Arco della Pace、森皮奧內公園 Parco Sempione', note: '就在城堡旁邊，散步可達', place: 'arco' },
-        { text: '達文西《最後的晚餐》｜聖母教堂 Santa Maria delle Grazie', note: '⚠️ 必須提前線上訂票，現場幾乎買不到。M2 綠線 Cadorna FN 下車', warn: true, place: 'cenacolo' },
-        { text: '聖盎博羅削聖殿 Basilica di Sant\u2019Ambrogio', note: '看當天腿力狀況，可彈性跳過', place: 'ambrogio' },
-        { time: '傍晚', text: 'Navigli 運河區：晚餐 + 夜景', note: 'M2 綠線 Porta Genova 下車；體驗北義 Aperitivo 開胃酒文化', place: 'navigli', link: 'https://wanderlustannie.com.tw/navigli/', linkText: 'Navigli 攻略' }
+        { text: '⚠️ 科莫湖 Lago di Como 一日遊', note: '米蘭近郊最夢幻湖區，建議購買一日遊行程 (待挑選)', place: 'como' },
       ]
     },
     {
@@ -65,7 +64,7 @@ const TRIP = {
       title: '米蘭 Check out → MXP → Club Med 接駁',
       items: [
         { text: '飯店 check out，前往 MXP 機場', note: '回程搭飛機／接駁車風險考量，建議搭 Malpensa Express 較準時', link: '#transport' },
-        { text: '於 MXP 機場搭乘 Club Med 專屬接駁車上山', note: '⚠️ 接駁車班次固定，務必確認集合時間與地點', warn: true },
+        { text: '於 MXP 機場搭乘 Club Med 專屬接駁車上山', note: '⚠️ 還沒選時間....' },
         { text: '抵達 Club Med Pragelato Sestriere，入住', place: 'clubmed' }
       ]
     },
@@ -75,18 +74,17 @@ const TRIP = {
       span: true,
       items: [
         { text: '滑雪 Via Lattea（銀河雪場）區域', note: 'Sestriere 為 2006 杜林冬奧賽場之一' },
-        { text: 'Club Med 全包式：雪票、教練課程、三餐、酒水多已含在內', note: '裝備租借費用另計，可參考資料夾內「snowboard_租借費用.jpg」' },
-        { text: '雪場地圖請見「2025-2026-雪地圖.pdf」', note: '在上層資料夾' }
+        { text: 'Club Med 全包式', note: '雪票、教練課程、三餐、酒水多已含在內',link: 'https://claude.ai/artifact/R6ScGxo81kSKaJPMMnETQK', linkText: '雪場攻略' , warn: true }
       ]
     },
     {
       date: '1/10', weekday: '日', tag: '移動', tagClass: 'tag-move',
-      title: 'Club Med Check out → Novara 半日遊',
+      title: '⚠️ Club Med Check out → Novara 半日遊',
       items: [
-        { text: 'Club Med check out，搭接駁車回 MXP 機場' },
+        { text: 'Club Med check out', note: '搭接駁車回 MXP 機場，⚠️ 還沒選時間....' },
         { time: '約 10 分', text: 'MXP 搭機場快捷（RE）到 BUSTO ARSIZIO FN 站', note: '住宿訂在火車站附近，先寄放行李' },
-        { time: '約 30 分', text: '轉區域火車（Trenitalia Regionale，R）到 Novara', note: '⚠️ Busto Arsizio Nord → Novara Nord，注意 R 車的站點名稱有 Nord', warn: true, place: 'novara' },
-        { text: '預計都現場買火車票，逛 Novara', note: '⚠️ 務必注意回程班次時間' },
+        { time: '約 30 分', text: '轉區域火車（Trenitalia Regionale，R）到 Novara', note: 'Busto Arsizio Nord → Novara Nord，注意 R 車的站點名稱要認「Nord」：Busto Arsizio Nord → Novara Nord。預計現場買票，務必先查好回程班次時間。', warn: true, place: 'novara' },
+        { text: '預計都現場買火車票，逛 Novara', note: '務必注意回程班次時間' },
         { text: '備案：若時間很趕，就在 Busto Arsizio 或 RE 線可達的城市走走' }
       ]
     },
@@ -102,7 +100,8 @@ const TRIP = {
       date: '1/12', weekday: '二', tag: '抵台', tagClass: 'tag-home',
       title: '抵達台灣',
       items: [
-        { time: '06:00', text: '抵達桃園機場' }
+        { time: '11:00', text: '米蘭 MXP 出發' , note: 'EVA BR96  Terminal: 1'},
+        { time: '06:00', text: '抵達桃園機場' , note: '⚠️ 機場接駁...'}
       ]
     }
   ],
@@ -113,7 +112,7 @@ const TRIP = {
     options: [
       {
         name: 'Terravision 巴士（直達）',
-        badge: '最便宜', badgeClass: 'badge-green',
+        badge: '最推薦', badgeClass: 'badge-green',
         price: '€4 – €10',
         duration: '約 50–60 分',
         freq: '班次非常多，24 小時營運',
@@ -132,7 +131,7 @@ const TRIP = {
         duration: '約 60 分以上',
         freq: '班次多',
         pros: ['票價幾乎固定在 5 歐左右'],
-        cons: ['非直達，中途會停靠', '同樣受路況影響'],
+        cons: ['非直達，中途會停靠', '非直達要小心行李', '同樣受路況影響'],
         tips: '',
         links: [{ url: 'https://autostradale.it/en/', text: 'Autostradale 官網' }]
       },
@@ -156,9 +155,9 @@ const TRIP = {
     tickets: [
       { name: '市區單程票', price: '€2.20', note: '單趟使用' },
       { name: '一日票', price: '€7.60', note: '搭 4 趟以上就划算', best: true },
-      { name: '三日票', price: '€13.00', note: '12/31–1/2 三天留在米蘭最適合', best: true }
+      { name: '三日票', price: '€13.00', note: '這趟應該用不到，應該搭不到這麼多趟' }
     ],
-    warning: '進站前、或轉乘新的交通工具時，都必須先找打票機打票（閘門前右側的機台）。沒打票被查到會罰款。',
+    warning: '進站前、或轉乘新的交通工具時，都必須先找打票機打票（閘門前右側的機台）。⚠️⚠️⚠️沒打票被查到會罰款。',
     links: [{ url: 'https://giromilano.atm.it/#', text: 'ATM 路線查詢 GiroMilano' }],
     routes: [
       { line: 'M3', color: '#f5c400', from: 'Milano Centrale', to: 'Duomo', note: '火車站直達大教堂' },
@@ -170,11 +169,7 @@ const TRIP = {
 
   novara: {
     steps: [
-      { leg: '① MXP 機場 → Busto Arsizio FN', mode: '機場快捷 RE', time: '約 10 分' },
-      { leg: '② 住宿處寄放行李', mode: '步行', time: '住宿訂在車站附近' },
-      { leg: '③ Busto Arsizio Nord → Novara Nord', mode: '區域火車 Regionale（R）', time: '約 30 分' },
-      { leg: '④ 原路折返回 Busto Arsizio', mode: '區域火車 R', time: '約 30 分' },
-      { leg: '⑤ 隔日 Busto Arsizio FN → MXP', mode: '機場快捷 RE', time: '約 10 分' }
+      { leg: '① MXP 機場 → Busto Arsizio FN', mode: '機場快捷 RE', time: '約 10 分' }
     ],
     warning: '注意 R 車的站點名稱要認「Nord」：Busto Arsizio Nord → Novara Nord。預計現場買票，務必先查好回程班次時間。'
   },
