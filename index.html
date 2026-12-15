@@ -1,155 +1,143 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
-    <title>maggyLin</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米蘭 × Club Med 行程</title>
+<meta name="description" content="2026/12/30–2027/1/12 義大利米蘭跨年 + Club Med Pragelato Sestriere 滑雪行程表、交通整理與美食景點清單。">
+<meta name="color-scheme" content="light dark">
 
-    <link rel='stylesheet prefetch' href='css/bootstrap.min.css'>
-    <link rel="stylesheet" href="css/bootstrapNavBar_Blue.css">
-    <link rel="stylesheet" href="css/fontAwesome_v5.css" >
+<!-- Leaflet（唯一的外部套件，僅地圖分頁使用；離線時其餘功能照常運作） -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
+<body>
 
-<body id="home" style="padding-top: 50px;">
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Milano · Pragelato · Novara</p>
+    <h1 id="trip-title"></h1>
+    <p class="sub" id="trip-sub"></p>
+    <div class="meta-row" id="meta-row"></div>
+  </div>
+</header>
 
-    <nav class="navbar navbar-default navbar-fixed-top">
-        <div class="container">
-            <ul class="nav navbar-nav nav-pills">
-                <li class="active"><a href="#home">Home</a></li>
-                <li><a href="#work">作品</a></li>
-            </ul>
-        </div>
-    </nav>
+<nav class="tabbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="days"      aria-selected="true"><span class="ic">🗓</span>每日行程</button>
+      <button class="tab" role="tab" data-tab="transport" aria-selected="false"><span class="ic">🚆</span>交通整理</button>
+      <button class="tab" role="tab" data-tab="food"      aria-selected="false"><span class="ic">🍝</span>美食 &amp; 景點</button>
+      <button class="tab" role="tab" data-tab="map"       aria-selected="false"><span class="ic">🗺</span>地圖</button>
+    </div>
+  </div>
+</nav>
 
-    <div class="jumbotron" style="padding:0px 30px; background-color:lightblue;">
-        <div class="container" >
-            <div class="row">
-                <div class="col-xs-12">
-                  <h3>Maggy Lin</h3>
-                </div>                 
-            </div>
-        </div>
+<main class="wrap">
+
+  <!-- ========== 每日行程 ========== -->
+  <section class="panel is-active" id="panel-days" role="tabpanel">
+    <h2 class="sec-title">每日行程</h2>
+    <p class="sec-note">
+      點標題可收合單日；<b>📍 地圖</b> 可直接跳到該景點位置。
+      <button class="btn-mini" id="toggle-all" type="button">全部收合</button>
+    </p>
+    <div class="timeline" id="timeline"></div>
+
+  </section>
+
+  <!-- ========== 交通 ========== -->
+  <section class="panel" id="panel-transport" role="tabpanel">
+
+    <h2 class="sec-title">MXP 機場 ↔ 米蘭市區</h2>
+    <div class="note-box" id="airport-note"></div>
+    <div class="grid grid-2" id="airport-options"></div>
+
+    <figure>
+      <img src="assets/malpensa-express-line.png" alt="Malpensa Express 路線圖，顯示從馬爾彭薩機場 T1、T2 經 Busto Arsizio FN 到 Milano Centrale、Cadorna 的站點">
+      <figcaption>Malpensa Express（機場快捷）路線圖。注意 <b>BUSTO ARSIZIO FN</b> 就在這條線上 —— 1/10 從 Club Med 回來時，就是在這站下車轉 R 車去 Novara。</figcaption>
+    </figure>
+
+    <h2 class="sec-title">米蘭市區交通（ATM）</h2>
+    <p class="sec-note" id="atm-intro"></p>
+
+    <div class="table-wrap">
+      <table id="ticket-table">
+        <thead><tr><th>票種</th><th>價格</th><th>說明</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="note-box" id="atm-warning"></div>
+    <div id="atm-links"></div>
+
+    <h3 class="sec-title">本次行程會用到的地鐵路線</h3>
+    <div class="table-wrap">
+      <table id="route-table">
+        <thead><tr><th>路線</th><th>區間</th><th>用途</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </div>
 
-    <div class="container">
-        <div class="row">
-            <div class="col-xs-12 col-sm-4" style="padding:20px;">
-                <img src="img/git_head.jpg" class="img-circle center-block">
-                <div class="text-right">
-                <a href="https://github.com/" target="_blank"><img src="img/github.jpg" style="height: 30px; border-radius:50%;"></a>
-                <a href="https://www.codewars.com/users/maggyLin" target="_blank"> <img src="img/codewars.jpg" style="height: 30px; border-radius:50%;"> </a>
-                </div>
-            </div>    
-            
-            <div class="col-xs-12 col-sm-8">
-                <h2>網頁工程師</h2>   
-                <h4>享受撰寫程式碼以實現目標的網頁軟體工程師</h4> 
-            </div>
+    <h2 class="sec-title">1/10 Novara 半日遊交通</h2>
+    <div class="table-wrap">
+      <table id="novara-table">
+        <thead><tr><th>路段</th><th>交通工具</th><th>時間</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="note-box" id="novara-warning"></div>
+  </section>
 
-        </div>
+  <!-- ========== 美食 & 景點 ========== -->
+  <section class="panel" id="panel-food" role="tabpanel">
+    <h2 class="sec-title">米蘭必吃</h2>
+    <p class="sec-note">標示「必吃」的是這趟一定要排進去的。</p>
+    <div class="grid grid-3" id="food-grid"></div>
+
+    <h2 class="sec-title">景點清單</h2>
+    <p class="sec-note">每張卡片都可以直接跳到地圖上的對應位置。</p>
+    <div class="grid grid-2" id="place-grid"></div>
+  </section>
+
+  <!-- ========== 地圖 ========== -->
+  <section class="panel" id="panel-map" role="tabpanel">
+    <h2 class="sec-title">行程地圖</h2>
+    <p class="sec-note">點一下地圖才會啟用滾輪縮放，避免捲動頁面時誤觸。</p>
+
+    <div class="map-tools">
+      <button class="filt" data-cat="all"     aria-pressed="true">全部</button>
+      <button class="filt" data-cat="milan"   aria-pressed="false">米蘭市區</button>
+      <button class="filt" data-cat="sight"   aria-pressed="false">景點</button>
+      <button class="filt" data-cat="food"    aria-pressed="false">美食 / 夜生活</button>
+      <button class="filt" data-cat="transit" aria-pressed="false">交通節點</button>
+      <button class="filt" data-cat="ski"     aria-pressed="false">雪場</button>
     </div>
 
-    <div id="work" class="jumbotron" style="padding: 50px 0px 0px 0px; margin: 0px;">
+    <div id="map"></div>
 
-      
-            <div class="row" style="margin:0px 20px 0px 20px;">
-                <div class="col-xs-12">
-                    <div class="alert" style="background-color:lightblue; padding: 8px;" >
-                        <p class="text-center">作品</p>
-                    </div>  
-                </div>
-            </div>
-     
-
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12 col-sm-6">
-                    <div class="thumbnail" style="box-shadow:3px 3px 12px #cccccc;">
-                        <img style="height:200px;" src="https://maggylin.github.io/otherWeb/vue_qsyj_demo/source/img/2019banner2.jpg">
-                        <div class="caption">
-                            <h3>vue3 mobile demo (axios/vuex/vant)</h3>
-                            <p class="text-right"><a href="https://maggylin.github.io/otherWeb/vue_qsyj_demo/dist/" target="_blank" class="btn btn-primary " role="button"> &nbsp; Go &nbsp; </a></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xs-12 col-sm-6">
-                    <div class="thumbnail" style="box-shadow:3px 3px 12px #cccccc;">
-                        <img style="height:200px;" src="https://maggylin.github.io/otherWeb/hitMole/info.JPG">
-                        <div class="caption">
-                            <h3>打老鼠小遊戲</h3>
-                            <p class="text-right"><a href="https://maggylin.github.io/otherWeb/hitMole" target="_blank" class="btn btn-primary " role="button"> &nbsp; Go &nbsp; </a></p>
-                        </div>
-                    </div>
-                </div>
-                <!-- <div class="col-xs-12 col-sm-6">
-                    <div class="thumbnail" style="box-shadow:3px 3px 12px #cccccc;">
-                        <img style="height:200px;" src="img/honey.JPG">
-                        <div class="caption">
-                            <h3>甜心online</h3>
-                            <p class="text-right" ><a href="http://www.ht456.com" target="_blank" class="btn btn-primary" role="button"> &nbsp; Go &nbsp; </a></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xs-12 col-sm-6">
-                    <div class="thumbnail" style="box-shadow:3px 3px 12px #cccccc;">
-                        <img style="height:200px;" src="img/taiwan.JPG">
-                        <div class="caption">
-                            <h3>travel demo</h3>
-                            <p class="text-right" ><a href="https://maggylin.github.io/otherWeb/travelEx" target="_blank" class="btn btn-primary" role="button"> &nbsp; Go &nbsp; </a></p>
-                        </div>
-                    </div>
-                </div> -->
-                <div class="col-xs-12 col-sm-6">
-                    <div class="thumbnail" style="box-shadow:3px 3px 12px #cccccc;">
-                        <img style="height:200px;" src="img/lego.JPG">
-                        <div class="caption">
-                            <h3>LEGO WEB 練習</h3>
-                            <p class="text-right"><a href="https://maggylin.github.io/otherWeb/legoEx" target="_blank" class="btn btn-primary" role="button"> &nbsp; Go &nbsp; </a></p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+    <div class="legend">
+      <span><i style="background:#b0442c"></i>景點</span>
+      <span><i style="background:#a8812c"></i>美食 / 夜生活</span>
+      <span><i style="background:#2c5f94"></i>交通節點</span>
+      <span><i style="background:#1f6f5c"></i>雪場</span>
     </div>
 
-
-    <div id="work" class="jumbotron" style="padding:0px; margin: 0px;">
-
-        <div style="height:100px;"></div>
-
-        <div class="footer">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xs-12">
-                        <p class="text-center">&copy; 2018 MaggyLin</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="offline-note" id="offline-note">
+      地圖套件（Leaflet CDN）載入失敗，可能是目前沒有網路連線。
+      其他分頁的行程、交通與美食資料都是本機靜態內容，<b>離線一樣可以看</b>。
     </div>
+  </section>
 
-    <script src='js/jquery-1.12.4.min.js'></script>
+</main>
 
-    <script>
-        $("ul li a").on("click", function(){
-        	var a_elm = $(this);
-        	var target_id = a_elm.attr("href");
-        	var topTo = 0;
-        	if(target_id != "#"){
-        		topTo = $(target_id).position().top;
-        	}
-        	$("html, body").animate({
-        		scrollTop: topTo
-        	}, 1000, function(){ 
-            $("ul li[class='active']").removeClass('active');
-        		a_elm.parent().addClass('active');
-        	});
-        	return false;
-        });
-    
-    </script>
+<footer class="wrap">
+  <p>價格與班次僅供規劃參考，出發前請以各官網最新資訊為準。</p>
+</footer>
 
+<button class="theme-btn" id="theme-btn" type="button" title="切換深色">☾</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
