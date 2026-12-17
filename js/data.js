@@ -6,7 +6,7 @@ const TRIP = {
   title: '米蘭 × Club Med Pragelato 滑雪行程',
   subtitle: '2026.12.30 – 2027.01.12 ｜ 義大利 米蘭 + 跨年 + 阿爾卑斯滑雪',
   departISO: '2026-12-30T23:00:00+08:00',
-  returnISO: '2027-01-12T06:00:00+08:00',
+  returnISO: '2027-01-12T06:10:00+08:00',
 
   /* ---------- 每日行程 ---------- */
   days: [
@@ -24,18 +24,23 @@ const TRIP = {
       items: [
         { time: '06:50', text: '預計抵達 MXP T1（馬爾彭薩機場）', note: '行李等待時間未知，抓寬一點' },
         { time: '07:30', text: '現場購票搭 Bus 或 Malpensa Express 進市區', note: '時間充足 → 建議搭 Bus（便宜）；詳見「交通」分頁', link: '#transport' },
-        { time: '中午前', text: '飯店寄放行李，先吃午餐', note: '太早 check-in 通常不行，行李先寄放' },
-        { text: 'Burton店', note: '逛逛逛' },
-        { text: '《L.O.V.E.》中指雕塑', note: '義大利證券交易所前廣場 Piazza Affari', place: 'love' },
-        { text: 'Starbucks Reserve Roastery Milano', note: '世界最美星巴克之一', place: 'starbucks' },
+        { time: '約 10:00', text: '飯店寄放行李', note: '太早 check-in 通常不行，行李先寄放' },
+        { text: 'Burton 門市逛逛（彈性）', note: '離飯店步行約 10 分鐘；出發前先查好地址與跨年連假的營業時間' },
+        { text: '回中央車站搭 M3 黃線，往 San Donato 方向到 Duomo 站', note: '直達大教堂，出站就是廣場；記得打票', link: '#transport' },
         { text: '埃馬努埃萊二世拱廊 Galleria Vittorio Emanuele II', note: '記得去「踩牛蛋」轉三圈', place: 'galleria' },
-        { text: '米蘭大教堂 Duomo di Milano', note: '聖誕市集開放至 2027/1/6（主顯節）', place: 'duomo' },
+        { time: '午餐', text: 'Spontini 厚片披薩', note: '大教堂北側 Via Santa Radegonda，論片賣、站著吃', place: 'spontini' },
+        { time: '午餐', text: 'Panzerotti Luini 炸餡餅', note: '跟 Spontini 同一條街幾步路，百年排隊名店，兩家可以一次解決', place: 'luini' },
+        { text: '米蘭大教堂 Duomo di Milano（買票上屋頂）', note: '屋頂要單獨買票，建議先線上訂；聖誕市集開放至 2027/1/6（主顯節）', place: 'duomo' },
+        { text: 'Starbucks Reserve Roastery Milano', note: '世界最美星巴克之一', place: 'starbucks' },
+        { text: 'Ciacco 義式冰淇淋', note: '必吃 Gelato，在大教堂西側 Via Spadari，順路可插在星巴克與 L.O.V.E. 之間', place: 'ciacco' },
+        { text: '《L.O.V.E.》中指雕塑', note: '義大利證券交易所前廣場 Piazza Affari', place: 'love' },
+        { time: '晚餐', text: 'Ristorante Galleria', note: '就在拱廊內，大推；點米蘭雙拼（燉牛膝 + 番紅花燉飯），慢慢吃等跨年。⚠️ 跨年夜務必先訂位：先寫信，或中午路過時先進去問', warn: true, place: 'ristgalleria' },
         { time: '跨年', text: '米蘭大教堂廣場跨年', note: '可能有演唱會，務必提早到；散場後大眾運輸可能停駛，回程要有走路回飯店的心理準備', warn: true }
       ],
       figure: {
         src: 'assets/walk-duomo-love.png',
         alt: '米蘭市區步行路線地圖：從米蘭大教堂經埃馬努埃萊二世拱廊、Starbucks Reserve Roastery，走到《L.O.V.E.》中指雕塑',
-        caption: '《L.O.V.E.》中指雕塑 → 星巴克烘焙工 → 坊拱廊 → 大教堂，四個點都在步行範圍內，一條路順走不用搭車。'
+        caption: '拱廊 / 大教堂 → 星巴克烘焙工坊 → 《L.O.V.E.》中指雕塑，全部在步行範圍內，一條路順走不用搭車（午餐兩家在大教堂北側，Ciacco 在西側，都在這段路上）。'
       }
     },
     {
@@ -63,15 +68,17 @@ const TRIP = {
       date: '1/3', weekday: '日', tag: '移動', tagClass: 'tag-move',
       title: '米蘭 Check out → MXP → Club Med 接駁',
       items: [
-        { text: '飯店 check out，前往 MXP 機場', note: '回程搭飛機／接駁車風險考量，建議搭 Malpensa Express 較準時', link: '#transport' },
-        { text: '於 MXP 機場搭乘 Club Med 專屬接駁車上山', note: '⚠️ 還沒選時間....' },
-        { text: '抵達 Club Med Pragelato Sestriere，入住', place: 'clubmed' }
+        { time: '約 09:00', text: '飯店 check out', note: '行李整好直接拉到中央車站' },
+        { text: '中央市場 Mercato Centrale Milano（集合點）', note: '就在米蘭中央車站旁，看要不要買點吃的', place: 'mercato', link: 'https://www.facebook.com/share/1CQHqmnuvJ/?mibextid=wwXIfr', linkText: 'Mercato Centrale 介紹' },
+        { text: '從中央車站搭車去 MXP 機場，約1hr', note: '建議搭 Malpensa Express（不受路況影響)，預計搭乘 11:24-12:18到機場 ( 10:24/10:54/11:24)；詳見「交通」分頁', link: '#transport' },
+        { text: '於 MXP 機場搭乘 Club Med 專屬接駁車上山', note: '已預約 法國航空AF1130 到達機場時間11:45，預計12點多在T1入境大廳', warn: true },
+        { text: '抵達 Club Med Pragelato Sestriere，入住 check in', place: 'clubmed' }
       ]
     },
     {
       date: '1/4 – 1/9', weekday: '一～六', tag: 'Club Med', tagClass: 'tag-ski',
       title: 'Club Med Pragelato Sestriere 滑雪',
-      span: true,
+      span: '連續 6 天',
       items: [
         { text: '滑雪 Via Lattea（銀河雪場）區域', note: 'Sestriere 為 2006 杜林冬奧賽場之一' },
         { text: 'Club Med 全包式', note: '雪票、教練課程、三餐、酒水多已含在內',link: 'https://claude.ai/artifact/R6ScGxo81kSKaJPMMnETQK', linkText: '雪場攻略' , warn: true }
@@ -79,29 +86,25 @@ const TRIP = {
     },
     {
       date: '1/10', weekday: '日', tag: '移動', tagClass: 'tag-move',
-      title: '⚠️ Club Med Check out → Novara 半日遊',
+      title: 'Club Med Check out and 小鎮半日遊',
       items: [
-        { text: 'Club Med check out', note: '搭接駁車回 MXP 機場，⚠️ 還沒選時間....' },
-        { time: '約 10 分', text: 'MXP 搭機場快捷（RE）到 BUSTO ARSIZIO FN 站', note: '住宿訂在火車站附近，先寄放行李' },
-        { time: '約 30 分', text: '轉區域火車（Trenitalia Regionale，R）到 Novara', note: 'Busto Arsizio Nord → Novara Nord，注意 R 車的站點名稱要認「Nord」：Busto Arsizio Nord → Novara Nord。預計現場買票，務必先查好回程班次時間。', warn: true, place: 'novara' },
-        { text: '預計都現場買火車票，逛 Novara', note: '務必注意回程班次時間' },
-        { text: '備案：若時間很趕，就在 Busto Arsizio 或 RE 線可達的城市走走' }
+        { time: '08:00', text: 'Club Med check out', note: '搭接駁車下山回 MXP 機場' },
+        { time: '11 點多', text: '抵達 MXP T1', note: '預約為 西班牙航空 IB674  1425 – 1645，11點多到MXP' },
+        { text: '飯店寄放行李', note: '上車處：T1 的 P3 出來門口右邊；每 15 分鐘一班，經過 3 站在 Case Nuove 下車，走到飯店約 5 分鐘' },
+        { text: '下午就小鎮半日遊', note: '務必注意回程班次時間，預計都現場買火車票' },
+        { text: 'Norava 或是 Busto 則一', note: '⚠️可以看當天狀況判斷去哪? 參考連結比較',link: 'https://chatgpt.com/share/6b2380aa-f3f0-83ee-87e5-eeb45e692d15', linkText: 'Norava 或是 Busto小鎮比較' , warn: true },
+        {text: 'Note! 轉區域火車（Trenitalia Regionale，R）到 Novara', note: '如果去Norava，注意轉區域火車(R)， R 車站名要認「Nord」車站。 (Busto Arsizio Nord → Novara Nord)。時間很趕，或是很累，可以直接在Busto Arsizio Nord下車後逛Busto小鎮早點回飯店。'},
       ]
     },
     {
-      date: '1/11', weekday: '一', tag: '回程', tagClass: 'tag-move',
-      title: '米蘭 → 桃園',
+      date: '1/11 – 1/12', weekday: '一～二', tag: '回程', tagClass: 'tag-move',
+      title: '米蘭 MXP → 桃園（跨夜班機）',
+      span: '跨夜班機',
       items: [
-        { time: '早上', text: '搭機場快捷（RE）回 MXP 機場', note: '住在 Busto Arsizio 車站附近，約 10 分鐘車程' },
-        { time: '11:00', text: '班機起飛回台' }
-      ]
-    },
-    {
-      date: '1/12', weekday: '二', tag: '抵台', tagClass: 'tag-home',
-      title: '抵達台灣',
-      items: [
-        { time: '11:00', text: '米蘭 MXP 出發' , note: 'EVA BR96  Terminal: 1'},
-        { time: '06:00', text: '抵達桃園機場' , note: '⚠️ 機場接駁...'}
+        { time: '07:30', text: '飯店 check out，搭機場接駁巴士到 MXP T1', note: 'Case Nuove 走到停靠站約 5 分鐘，T1 ↔ T2 接駁巴士每 15 分鐘一班，到 T1 經過 3 站' },
+        { time: '11:00', text: '長榮 BR96 從 MXP T1 起飛', note: 'Terminal 1；7:30 出發到 11:00 起飛約有 3 小時緩衝' },
+        { time: '1/12 06:10', text: '抵達桃園機場', note: '跨夜直飛，落地已是台灣時間 1/12 清晨' },
+        { text: '包車回家', note: '記得先跟車行確認預約與班機代號 BR96，落地時間 06:10' }
       ]
     }
   ],
@@ -167,13 +170,6 @@ const TRIP = {
     ]
   },
 
-  novara: {
-    steps: [
-      { leg: '① MXP 機場 → Busto Arsizio FN', mode: '機場快捷 RE', time: '約 10 分' }
-    ],
-    warning: '注意 R 車的站點名稱要認「Nord」：Busto Arsizio Nord → Novara Nord。預計現場買票，務必先查好回程班次時間。'
-  },
-
   /* ---------- 美食 ---------- */
   foods: [
     { name: 'Spontini Pizza', en: '米蘭式超厚起司厚片披薩', where: '米蘭大教堂周邊', icon: '🍕', must: true,
@@ -188,8 +184,8 @@ const TRIP = {
       desc: '帶骨小牛排裹麵包粉以奶油香煎，外酥內嫩，份量通常很大，可兩人分食。' },
     { name: 'Tiramisù', en: '提拉米蘇', where: '咖啡館 / 餐廳甜點', icon: '🍰',
       desc: '義大利國民甜點，配一杯濃縮咖啡剛好。' },
-    { name: 'Gelato / Affogato', en: '義式冰淇淋 / 冰淇淋淋濃縮咖啡', where: '街邊冰淇淋店', icon: '🍨',
-      desc: 'Affogato 是把一球 Gelato 淋上熱濃縮咖啡，冬天也值得吃一份。' },
+    { name: 'Gelato / Affogato', en: '義式冰淇淋 / 冰淇淋淋濃縮咖啡', where: 'Ciacco（大教堂西側 Via Spadari）', icon: '🍨', must: true,
+      desc: '12/31 走到 L.O.V.E. 的路上可以轉進 Ciacco。Affogato 是把一球 Gelato 淋上熱濃縮咖啡，冬天也值得吃一份。' },
     { name: 'Cappuccino', en: '卡布奇諾', where: '任何 Bar', icon: '☕',
       desc: '在地規矩：卡布奇諾只在早上喝，中午過後義大利人只點 Espresso。站在吧檯喝比坐下便宜很多。' },
     { name: 'Aperitivo', en: '北義開胃酒文化', where: 'Navigli 運河區', icon: '🍹', must: true,
@@ -216,6 +212,22 @@ const TRIP = {
     { id: 'love', name: '《L.O.V.E.》中指雕塑', en: 'L.O.V.E. — Piazza Affari', lat: 45.4651, lng: 9.1783, cat: 'sight', day: '12/31',
       desc: '藝術家 Maurizio Cattelan 作品，矗立在義大利證券交易所前廣場（Piazza Affari），對著金融大樓比中指，諷刺意味十足。',
       tips: ['從 Starbucks Roastery 再步行約 6 分鐘'] },
+    { id: 'spontini', name: 'Spontini（大教堂店）', en: 'Pizzeria Spontini — Via Santa Radegonda', lat: 45.4660, lng: 9.1906, cat: 'food', day: '12/31',
+      desc: '米蘭在地連鎖名店，招牌是厚到爆的起司厚片披薩，論片賣，站著吃就很滿足。',
+      tips: ['大教堂北側 Via Santa Radegonda，跟 Panzerotti Luini 同一條街', '地圖釘為街區概位，出發前再核對門牌與營業時間'] },
+    { id: 'luini', name: 'Panzerotti Luini', en: 'Luini Panzerotti — Via Santa Radegonda', lat: 45.4661, lng: 9.1908, cat: 'food', day: '12/31',
+      desc: '百年排隊名店，炸得金黃的半月形餡餅，經典口味是番茄 + 莫札瑞拉。',
+      tips: ['就在 Spontini 附近幾步路，兩家可以一次解決', '只收現金的時段偵有所聞，身上留點零錢', '地圖釘為街區概位，出發前再核對'] },
+    { id: 'ciacco', name: 'Ciacco 義式冰淇淋', en: 'Ciacco — Gelato Senz\u2019Altro, Via Spadari', lat: 45.4634, lng: 9.1861, cat: 'food', day: '12/31',
+      desc: '訷言「沒有其他添加」的手工 Gelato，口味隨季節更換，是大教堂周邊評價很高的一家。',
+      tips: ['大教堂西側 Via Spadari（Peck 超市那條街）', '正好在星巴克烘焙工坊走向 L.O.V.E. 的路上', '地圖釘為街區概位，出發前再核對'] },
+    { id: 'ristgalleria', name: 'Ristorante Galleria', en: 'Ristorante Galleria — Galleria Vittorio Emanuele II', lat: 45.4659, lng: 9.1901, cat: 'food', day: '12/31',
+      desc: '就開在埃馬努埃萊二世拱廊內的餐廳，跨年夜的晚餐選擇，可以慢慢吃到接近午夜再走到廣場。',
+      tips: ['⚠️ 跨年夜務必先訂位：寫信訂，或中午逛拱廊時先進去問', '招牌是米蘭雙拼：燉牛膝 + 番紅花燉飯', '走到大教堂廣場只要 2 分鐘'] },
+    { id: 'mercato', name: '中央市場 Mercato Centrale', en: 'Mercato Centrale Milano — Milano Centrale', lat: 45.4864, lng: 9.2073, cat: 'food', day: '1/3',
+      desc: '米蘭中央車站旁的美食市集，各家分別做披薩、生火腿、海鮮、甜點，一群人各點各的再坐一起吃。',
+      tips: ['1/3 中午的集合點，拉行李進去也方便', '吃完直接走進中央車站搭 Malpensa Express 去機場', '地圖釘為街區概位，出發前再核對入口與營業時間'],
+      links: [{ url: 'https://www.facebook.com/share/1CQHqmnuvJ/?mibextid=wwXIfr', text: 'Mercato Centrale 粉專' }] },
     { id: 'castello', name: '斯福爾扎城堡', en: 'Castello Sforzesco', lat: 45.4705, lng: 9.1795, cat: 'sight', day: '1/2',
       desc: '米蘭公爵的城堡，內有多座博物館，收藏米開朗基羅未完成的最後遺作《隆達尼尼聖殤》。',
       tips: ['城堡中庭免費進入', '穿過城堡就接到森皮奧內公園'] },
@@ -241,7 +253,8 @@ const TRIP = {
       desc: '進出米蘭的主要國際機場，也是 Club Med 接駁車的集合地點。',
       tips: ['巴士在 -1 層、喜來登飯店對面搭', '火車站在航廈內，跟著標示走'] },
     { id: 'busto', name: 'Busto Arsizio', en: 'Busto Arsizio Nord', lat: 45.6125, lng: 8.8498, cat: 'transit', day: '1/10',
-      desc: '1/10–1/11 的住宿地點，在 Malpensa Express 線上，距機場僅約 10 分鐘，也是轉往 Novara 的轉乘站。' },
+      desc: '在 Malpensa Express 線上，距機場約 10 分鐘，是轉往 Novara 的轉乘站。',
+      tips: ['住宿已改到機場旁的 Case Nuove，這裡現在只是 Novara 的轉乘點'] },
     { id: 'novara', name: 'Novara', en: 'Novara', lat: 45.4455, 'lng': 8.6216, cat: 'sight', day: '1/10',
       desc: '米蘭與杜林之間的古城，以聖高登齊奧大教堂（Basilica di San Gaudenzio）的高聳圓頂聞名。',
       tips: ['從 Busto Arsizio Nord 搭 R 車約 30 分', '半日遊足夠，務必確認回程班次'] },

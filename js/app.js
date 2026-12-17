@@ -68,7 +68,7 @@
 
       var tags = '<span class="tag ' + esc(d.tagClass) + '">' + esc(d.tag) + '</span>';
       if (d.flex) { tags += '<span class="tag tag-flex">彈性安排</span>'; }
-      if (d.span) { tags += '<span class="tag tag-flex">連續 6 天</span>'; }
+      if (d.span) { tags += '<span class="tag tag-flex">' + esc(d.span === true ? '連續 6 天' : d.span) + '</span>'; }
 
       det.appendChild(el('summary', null,
         '<div class="d-date"><div class="dd">' + esc(d.date) + '</div><div class="wd">' + esc(d.weekday) + '</div></div>' +
@@ -79,10 +79,15 @@
       var body = el('div', 'd-body');
       var ul = el('ul', 'steps');
       d.items.forEach(function (it) {
-        var li = el('li', 'step' + (it.warn ? ' is-warn' : ''));
+        // 餐廳 / 吃飯 / 小吃：指到 cat === 'food' 的景點，或手動標 food: true
+        var pl = it.place ? placeById[it.place] : null;
+        var isFood = it.food === true || (pl && pl.cat === 'food');
+
+        var li = el('li', 'step' + (it.warn ? ' is-warn' : '') + (isFood ? ' is-food' : ''));
         var h = '';
         if (it.time) { h += '<span class="t">' + esc(it.time) + '</span>'; }
         h += '<span class="x">' + esc(it.text) + '</span>';
+        if (isFood) { h += '<span class="eat">🍴 美食</span>'; }
         if (it.place && placeById[it.place]) {
           h += '<a class="pin" href="#map" data-place="' + esc(it.place) + '">📍 地圖</a>';
         }
@@ -163,13 +168,6 @@
       rb.appendChild(tr);
     });
 
-    var nb = $('#novara-table tbody');
-    TRIP.novara.steps.forEach(function (s) {
-      var tr = el('tr');
-      tr.innerHTML = '<td>' + esc(s.leg) + '</td><td>' + esc(s.mode) + '</td><td>' + esc(s.time) + '</td>';
-      nb.appendChild(tr);
-    });
-    $('#novara-warning').innerHTML = '<b>⚠️ </b>' + esc(TRIP.novara.warning);
   }
 
   /* ============ 4. 美食 & 景點 ============ */
